@@ -39,11 +39,11 @@ class Settings(BaseSettings):
     min_text_chars_per_page: int = 40
     page_batch_size: int = 25
 
-    llm_provider: Literal["anthropic", "openai", "heuristic"] = "anthropic"
+    llm_provider: Literal["anthropic", "openai", "heuristic"] = "openai"
     anthropic_api_key: str | None = None
     openai_api_key: str | None = None
-    openai_model: str | None = None
-    openai_reasoning_effort: str | None = None
+    openai_model: str | None = "gpt-5.6-luna"
+    openai_reasoning_effort: str | None = "none"
     llm_model: str = "claude-sonnet-5-5"
     llm_timeout_s: float = 60.0
     llm_max_input_chars: int = 60_000

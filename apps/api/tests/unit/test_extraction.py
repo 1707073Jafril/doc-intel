@@ -240,7 +240,7 @@ def test_use_llm_requires_the_selected_providers_settings():
         keys = {"anthropic_api_key": None, "openai_api_key": None, "openai_model": None}
         return Settings(**{**keys, **kw})
 
-    assert not make(llm_provider="openai", openai_api_key="k").use_llm
+    assert not make(llm_provider="openai", openai_api_key="k", openai_model=None).use_llm
     assert make(llm_provider="openai", openai_api_key="k", openai_model="m").use_llm
     assert not make(llm_provider="openai", anthropic_api_key="a").use_llm
     assert make(llm_provider="anthropic", anthropic_api_key="a").use_llm

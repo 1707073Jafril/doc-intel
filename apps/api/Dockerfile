@@ -13,7 +13,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.5 /uv /usr/local/bin/uv
 
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
-RUN uv export --frozen --no-dev --no-emit-project -o /tmp/requirements.txt \
+RUN uv export --frozen --no-dev --no-emit-project --extra openai -o /tmp/requirements.txt \
     && uv pip install --system -r /tmp/requirements.txt
 
 # Bake the embedding model into the image so workers don't download it on first use.

@@ -15,8 +15,8 @@ The only model prompt the application sends is the invoice extraction prompt in
 - **Tool schema** (`record_invoice`): each scalar field is `{value, confidence, evidence}`, plus a
   `line_items` array. `tool_choice` forces the call, so the output is always structured.
 
-Model: `LLM_MODEL` (Anthropic, default `claude-sonnet-5-5`) or `OPENAI_MODEL` when
-`LLM_PROVIDER=openai`, temperature 0. The same prompt and tool schema are sent to both.
+Model: `OPENAI_MODEL` (default `gpt-5.6-luna`, `LLM_PROVIDER=openai`) or `LLM_MODEL` when
+`LLM_PROVIDER=anthropic`, temperature 0. The same prompt and tool schema are sent to both.
 
 ## AI assistance during development
 

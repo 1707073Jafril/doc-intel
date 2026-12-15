@@ -2,7 +2,7 @@
 
     cd apps/api && uv run python ../../evaluation/run_eval.py --dataset ../../evaluation/dataset
 
-Uses the configured LLM when ANTHROPIC_API_KEY is set, otherwise the heuristic extractor.
+Uses the configured LLM when its API key is set, otherwise the heuristic extractor.
 Writes evaluation/reports/<extractor>.json and .md.
 """
 

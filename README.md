@@ -19,7 +19,7 @@ scripts/        Sample generator, type generation
 Requirements: Docker with Compose v2.
 
 ```bash
-cp .env.example .env          # set API_KEYS / WEB_API_KEY (24+ chars, see below); optionally ANTHROPIC_API_KEY
+cp .env.example .env          # set API_KEYS / WEB_API_KEY (24+ chars, see below); optionally OPENAI_API_KEY
 make up                       # or: docker compose -f infra/docker-compose.yml --env-file .env up --build -d
 ```
 
@@ -35,7 +35,7 @@ leave it unset only on a trusted machine. Web and API ports are bound to `127.0.
 front to expose them. Login is one shared account, and the rate limiter is per API process.
 
 Without an LLM key the system still runs end to end, using the rule-based extractor.
-With a key (Anthropic, or OpenAI via `LLM_PROVIDER=openai`), extraction uses the LLM, and grounding checks run on every value.
+With a key (OpenAI by default, or Anthropic via `LLM_PROVIDER=anthropic`), extraction uses the LLM, and grounding checks run on every value.
 
 To scale OCR: `WORKER_REPLICAS=4 make up`.
 
@@ -61,10 +61,11 @@ Useful settings (env vars, see `apps/api/app/core/config.py`):
 
 | Variable | Default | |
 |---|---|---|
-| `LLM_PROVIDER` | `anthropic` | `anthropic`, `openai` or `heuristic` (rule-based, no API) |
-| `LLM_MODEL` | `claude-sonnet-5-5` | Anthropic model |
-| `OPENAI_API_KEY`, `OPENAI_MODEL` | empty | Both required for `LLM_PROVIDER=openai` (`uv pip install openai`, or `uv sync --extra openai`) |
-| `OPENAI_REASONING_EFFORT` | empty | Set `none` for reasoning models that reject tools with reasoning on Chat Completions |
+| `LLM_PROVIDER` | `openai` | `openai`, `anthropic` or `heuristic` (rule-based, no API) |
+| `OPENAI_API_KEY` | empty | Required for `LLM_PROVIDER=openai` (locally: `uv sync --extra openai`) |
+| `OPENAI_MODEL` | `gpt-5.6-luna` | OpenAI model |
+| `OPENAI_REASONING_EFFORT` | `none` | Reasoning models that reject tools with reasoning on Chat Completions need `none` |
+| `LLM_MODEL` | `claude-sonnet-5-5` | Only used when `LLM_PROVIDER=anthropic` |
 | `OCR_REVIEW_CONFIDENCE` | `0.9` | Scans whose worst page OCR confidence is below this are flagged for review (`0` disables) |
 | `OCR_ENGINE` | `tesseract` | `paddle` after `uv sync --extra paddle` |
 | `PAGE_BATCH_SIZE` | `25` | pages per OCR task |
