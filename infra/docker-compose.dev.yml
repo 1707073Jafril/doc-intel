@@ -1,0 +1,11 @@
+# Hot-reload overrides: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+services:
+  api:
+    environment:
+      ENV: dev
+    volumes: ["../apps/api/app:/app/app"]
+    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"]
+
+  worker:
+    volumes: ["../apps/api/app:/app/app"]
+    command: ["watchmedo", "auto-restart", "-d", "app", "-p", "*.py", "-R", "--", "celery", "-A", "app.worker", "worker", "-Q", "default,ocr", "-l", "info"]
