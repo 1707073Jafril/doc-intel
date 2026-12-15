@@ -1,0 +1,12 @@
+{
+  "name": "doc-intel",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "build:web": "pnpm --filter web build",
+    "lint:web": "pnpm --filter web lint",
+    "test:web": "pnpm --filter web test",
+    "types": "bash scripts/gen-api-types.sh"
+  }
+}
