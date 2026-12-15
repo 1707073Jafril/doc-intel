@@ -1,0 +1,229 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-9.2.0, pluggy-1.7.0 -- ~/doc-intel-src/doc-intel/apps/api/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: ~/doc-intel-src/doc-intel/apps/api
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.14.10, cov-7.1.0
+collecting ... collected 146 items
+
+tests/failure/test_failures.py::test_corrupted_inputs_raise_clean_errors[-empty.pdf-CorruptedFile] PASSED [  0%]
+tests/failure/test_failures.py::test_corrupted_inputs_raise_clean_errors[%PDF-1.7 truncated-bad.pdf-CorruptedFile] PASSED [  1%]
+tests/failure/test_failures.py::test_corrupted_inputs_raise_clean_errors[\x89PNG\r\n\x1a\n\x00\x00garbage-bad.png-CorruptedFile] PASSED [  2%]
+tests/failure/test_failures.py::test_corrupted_inputs_raise_clean_errors[PK\x03\x04garbage-bad.xlsx-CorruptedFile] PASSED [  2%]
+tests/failure/test_failures.py::test_corrupted_inputs_raise_clean_errors[\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1garbage-bad.xls-CorruptedFile] PASSED [  3%]
+tests/failure/test_failures.py::test_corrupted_inputs_raise_clean_errors[GIF89a....-anim.gif-UnsupportedFile] PASSED [  4%]
+tests/failure/test_failures.py::test_zip_that_is_not_a_workbook PASSED   [  4%]
+tests/failure/test_failures.py::test_blank_pdf_yields_no_invoices PASSED [  5%]
+tests/failure/test_failures.py::test_scanned_page_with_unreadable_text_is_flagged PASSED [  6%]
+tests/failure/test_failures.py::test_llm_errors_propagate_for_retry PASSED [  6%]
+tests/failure/test_failures.py::test_llm_outage_marks_job_failed PASSED  [  7%]
+tests/failure/test_failures.py::test_one_bad_page_does_not_sink_document PASSED [  8%]
+tests/integration/test_api.py::TestAuth::test_rejects_missing_key PASSED [  8%]
+tests/integration/test_api.py::TestAuth::test_health_is_public PASSED    [  9%]
+tests/integration/test_api.py::TestUploadAndProcessing::test_pdf_end_to_end PASSED [ 10%]
+tests/integration/test_api.py::TestUploadAndProcessing::test_multi_invoice_pdf_fans_out_and_segments PASSED [ 10%]
+tests/integration/test_api.py::TestUploadAndProcessing::test_scanned_image PASSED [ 11%]
+tests/integration/test_api.py::TestUploadAndProcessing::test_spreadsheets PASSED [ 12%]
+tests/integration/test_api.py::TestUploadAndProcessing::test_bad_files_are_rejected_individually PASSED [ 13%]
+tests/integration/test_api.py::TestUploadAndProcessing::test_corrupted_pdf_fails_and_can_be_reprocessed PASSED [ 13%]
+tests/integration/test_api.py::TestUploadAndProcessing::test_duplicate_invoices_flagged PASSED [ 14%]
+tests/integration/test_api.py::TestUploadAndProcessing::test_identical_file_links_to_original PASSED [ 15%]
+tests/integration/test_api.py::TestTablesAndOcrQuality::test_ruled_table_line_items_survive_the_database_round_trip PASSED [ 15%]
+tests/integration/test_api.py::TestTablesAndOcrQuality::test_low_ocr_confidence_flags_the_invoice_until_approved PASSED [ 16%]
+tests/integration/test_api.py::TestReview::test_correction_revalidates_and_is_audited PASSED [ 17%]
+tests/integration/test_api.py::TestReview::test_invalid_correction_rejected PASSED [ 17%]
+tests/integration/test_api.py::TestSearchAndReconcile::test_keyword_search_with_filters PASSED [ 18%]
+tests/integration/test_api.py::TestSearchAndReconcile::test_semantic_search PASSED [ 19%]
+tests/integration/test_api.py::TestSearchAndReconcile::test_reconcile_pdf_against_excel PASSED [ 19%]
+tests/integration/test_api.py::TestSearchAndReconcile::test_stats PASSED [ 20%]
+tests/unit/test_config.py::test_dev_allows_default_key PASSED            [ 21%]
+tests/unit/test_config.py::test_prod_rejects_weak_keys[keys0] PASSED     [ 21%]
+tests/unit/test_config.py::test_prod_rejects_weak_keys[keys1] PASSED     [ 22%]
+tests/unit/test_config.py::test_prod_rejects_weak_keys[keys2] PASSED     [ 23%]
+tests/unit/test_config.py::test_prod_rejects_weak_keys[keys3] PASSED     [ 23%]
+tests/unit/test_config.py::test_prod_rejects_weak_keys[keys4] PASSED     [ 24%]
+tests/unit/test_config.py::test_prod_accepts_strong_keys PASSED          [ 25%]
+tests/unit/test_detect.py::test_detects_by_content_not_extension PASSED  [ 26%]
+tests/unit/test_detect.py::test_magic_bytes[\xff\xd8\xff\xe0rest-jpeg] PASSED [ 26%]
+tests/unit/test_detect.py::test_magic_bytes[II*\x00rest-tiff] PASSED     [ 27%]
+tests/unit/test_detect.py::test_magic_bytes[MM\x00*rest-tiff] PASSED     [ 28%]
+tests/unit/test_detect.py::test_magic_bytes[\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1rest-xls] PASSED [ 28%]
+tests/unit/test_detect.py::test_csv_needs_extension_and_text PASSED      [ 29%]
+tests/unit/test_detect.py::test_xlsx_is_confirmed_by_archive_contents PASSED [ 30%]
+tests/unit/test_detect.py::test_empty_file PASSED                        [ 30%]
+tests/unit/test_embeddings.py::test_chunks_overlap_and_cover_text PASSED [ 31%]
+tests/unit/test_embeddings.py::test_short_and_empty_text PASSED          [ 32%]
+tests/unit/test_embeddings.py::test_hashing_embedder_is_normalised_and_deterministic PASSED [ 32%]
+tests/unit/test_eval_metrics.py::test_compare_counts_correct_nulls_separately PASSED [ 33%]
+tests/unit/test_eval_metrics.py::test_invented_value_is_wrong PASSED     [ 34%]
+tests/unit/test_eval_metrics.py::test_matching_prefers_invoice_number PASSED [ 34%]
+tests/unit/test_eval_metrics.py::test_percentile PASSED                  [ 35%]
+tests/unit/test_extraction.py::TestLlmExtraction::test_parses_tool_output PASSED [ 36%]
+tests/unit/test_extraction.py::TestLlmExtraction::test_missing_values_stay_missing PASSED [ 36%]
+tests/unit/test_extraction.py::TestLlmExtraction::test_hallucinated_values_lose_confidence PASSED [ 37%]
+tests/unit/test_extraction.py::TestLlmExtraction::test_unparseable_values_are_dropped PASSED [ 38%]
+tests/unit/test_extraction.py::TestLlmExtraction::test_empty_text_skips_llm PASSED [ 39%]
+tests/unit/test_extraction.py::TestLlmExtraction::test_long_documents_keep_head_and_tail PASSED [ 39%]
+tests/unit/test_extraction.py::TestHeuristic::test_extracts_labelled_fields PASSED [ 40%]
+tests/unit/test_extraction.py::TestHeuristic::test_does_not_invent_missing_fields PASSED [ 41%]
+tests/unit/test_extraction.py::TestHeuristic::test_due_date_is_not_invoice_date PASSED [ 41%]
+tests/unit/test_extraction.py::TestTabular::test_column_mapping PASSED   [ 42%]
+tests/unit/test_extraction.py::TestTabular::test_groups_line_items_by_invoice PASSED [ 43%]
+tests/unit/test_extraction.py::TestTabular::test_non_invoice_sheet_returns_none PASSED [ 43%]
+tests/unit/test_extraction.py::TestSegmenter::test_splits_on_new_invoice_numbers PASSED [ 44%]
+tests/unit/test_extraction.py::TestSegmenter::test_repeated_header_stays_together PASSED [ 45%]
+tests/unit/test_extraction.py::TestSegmenter::test_blank_pages_dropped PASSED [ 45%]
+tests/unit/test_extraction.py::test_heuristic_handles_empty[] PASSED     [ 46%]
+tests/unit/test_extraction.py::test_heuristic_handles_empty[\n\n] PASSED [ 47%]
+tests/unit/test_extraction.py::TestOpenAIClient::test_returns_parsed_tool_arguments_and_forces_the_tool PASSED [ 47%]
+tests/unit/test_extraction.py::TestOpenAIClient::test_malformed_arguments_raise_llm_error PASSED [ 48%]
+tests/unit/test_extraction.py::TestOpenAIClient::test_missing_tool_call_raises_llm_error PASSED [ 49%]
+tests/unit/test_extraction.py::TestOpenAIClient::test_api_errors_become_llm_error PASSED [ 50%]
+tests/unit/test_extraction.py::test_use_llm_requires_the_selected_providers_settings PASSED [ 50%]
+tests/unit/test_ingest.py::test_digital_pdf_skips_ocr PASSED             [ 51%]
+tests/unit/test_ingest.py::test_scanned_pages_go_through_ocr PASSED      [ 52%]
+tests/unit/test_ingest.py::test_page_subset PASSED                       [ 52%]
+tests/unit/test_ingest.py::test_corrupted_and_protected_pdfs PASSED      [ 53%]
+tests/unit/test_ingest.py::test_xlsx_multiple_sheets_and_title_rows PASSED [ 54%]
+tests/unit/test_ingest.py::test_csv_with_semicolons_and_latin1 PASSED    [ 54%]
+tests/unit/test_ingest.py::test_sheet_text_is_bounded PASSED             [ 55%]
+tests/unit/test_ingest.py::test_broken_spreadsheet PASSED                [ 56%]
+tests/unit/test_ingest.py::TestPdfTables::test_ruled_table_is_extracted_on_digital_pages PASSED [ 56%]
+tests/unit/test_ingest.py::TestPdfTables::test_table_rows_become_line_items PASSED [ 57%]
+tests/unit/test_ingest.py::TestPdfTables::test_tables_without_line_item_headers_are_ignored PASSED [ 58%]
+tests/unit/test_ingest.py::TestPdfTables::test_plain_text_pdf_has_no_tables PASSED [ 58%]
+tests/unit/test_ingest.py::TestPdfTables::test_attach_tables_restores_tables_on_rebuilt_pages PASSED [ 59%]
+tests/unit/test_normalize.py::test_parse_amount[1,234.56-1234.56] PASSED [ 60%]
+tests/unit/test_normalize.py::test_parse_amount[1.234,56-1234.56] PASSED [ 60%]
+tests/unit/test_normalize.py::test_parse_amount[$ 99.90-99.90] PASSED    [ 61%]
+tests/unit/test_normalize.py::test_parse_amount[\u20ac1 000,00-1000.00] PASSED [ 62%]
+tests/unit/test_normalize.py::test_parse_amount[(12.00)--12.00] PASSED   [ 63%]
+tests/unit/test_normalize.py::test_parse_amount[-5.5--5.5] PASSED        [ 63%]
+tests/unit/test_normalize.py::test_parse_amount[1,000-1000] PASSED       [ 64%]
+tests/unit/test_normalize.py::test_parse_amount[42-42] PASSED            [ 65%]
+tests/unit/test_normalize.py::test_parse_amount[12.5-12.5] PASSED        [ 65%]
+tests/unit/test_normalize.py::test_parse_amount_rejects_garbage[None] PASSED [ 66%]
+tests/unit/test_normalize.py::test_parse_amount_rejects_garbage[] PASSED [ 67%]
+tests/unit/test_normalize.py::test_parse_amount_rejects_garbage[N/A] PASSED [ 67%]
+tests/unit/test_normalize.py::test_parse_amount_rejects_garbage[abc] PASSED [ 68%]
+tests/unit/test_normalize.py::test_parse_amount_rejects_garbage[True] PASSED [ 69%]
+tests/unit/test_normalize.py::test_parse_date[2024-03-15-expected0] PASSED [ 69%]
+tests/unit/test_normalize.py::test_parse_date[15/03/2024-expected1] PASSED [ 70%]
+tests/unit/test_normalize.py::test_parse_date[March 15th, 2024-expected2] PASSED [ 71%]
+tests/unit/test_normalize.py::test_parse_date[15 Mar 2024-expected3] PASSED [ 71%]
+tests/unit/test_normalize.py::test_parse_date[15.03.2024-expected4] PASSED [ 72%]
+tests/unit/test_normalize.py::test_parse_date_rejects_implausible_years PASSED [ 73%]
+tests/unit/test_normalize.py::test_parse_currency PASSED                 [ 73%]
+tests/unit/test_normalize.py::test_keys_ignore_formatting_and_legal_suffixes PASSED [ 74%]
+tests/unit/test_ocr.py::test_clean_scan PASSED                           [ 75%]
+tests/unit/test_ocr.py::test_skewed_noisy_scan PASSED                    [ 76%]
+tests/unit/test_ocr.py::test_multi_frame_tiff PASSED                     [ 76%]
+tests/unit/test_ocr.py::test_truncated_image PASSED                      [ 77%]
+tests/unit/test_ocr.py::test_deskew_estimate PASSED                      [ 78%]
+tests/unit/test_ocr.py::test_side_by_side_columns_are_read_column_by_column PASSED [ 78%]
+tests/unit/test_ocr.py::test_reading_order_keeps_label_value_rows_and_tables_in_place PASSED [ 79%]
+tests/unit/test_ocr.py::test_skew_estimate_recovers_the_rotation_even_with_speckle[-4.0] PASSED [ 80%]
+tests/unit/test_ocr.py::test_skew_estimate_recovers_the_rotation_even_with_speckle[1.5] PASSED [ 80%]
+tests/unit/test_ocr.py::test_skew_estimate_recovers_the_rotation_even_with_speckle[3.0] PASSED [ 81%]
+tests/unit/test_ocr.py::test_uneven_paper_is_flattened_but_even_paper_is_untouched PASSED [ 82%]
+tests/unit/test_ocr.py::test_dirty_degraded_scan_still_reads_key_values PASSED [ 82%]
+tests/unit/test_validation.py::test_clean_invoice_passes PASSED          [ 83%]
+tests/unit/test_validation.py::test_missing_fields_severity PASSED       [ 84%]
+tests/unit/test_validation.py::test_total_mismatch PASSED                [ 84%]
+tests/unit/test_validation.py::test_within_tolerance_is_fine PASSED      [ 85%]
+tests/unit/test_validation.py::test_line_items_dont_add_up PASSED        [ 86%]
+tests/unit/test_validation.py::test_line_item_arithmetic PASSED          [ 86%]
+tests/unit/test_validation.py::test_line_sum_checked_against_total_when_no_subtotal_or_tax PASSED [ 87%]
+tests/unit/test_validation.py::test_negative_and_future_and_tax_rate PASSED [ 88%]
+tests/unit/test_validation.py::test_low_confidence_flags_review PASSED   [ 89%]
+tests/unit/test_validation.py::test_reconcile_matches_and_diffs PASSED   [ 89%]
+tests/unit/test_validation.py::test_reconcile_prefers_same_supplier PASSED [ 90%]
+tests/unit/test_validation.py::TestAmbiguousDate::test_numeric_day_month_ambiguity_goes_to_review PASSED [ 91%]
+tests/unit/test_validation.py::TestAmbiguousDate::test_dotted_dashed_and_two_digit_year_also_flagged PASSED [ 91%]
+tests/unit/test_validation.py::TestAmbiguousDate::test_unambiguous_forms_are_not_flagged PASSED [ 92%]
+tests/unit/test_validation.py::TestAmbiguousDate::test_human_confirmed_date_is_left_alone PASSED [ 93%]
+tests/unit/test_validation.py::TestAmbiguousDate::test_no_evidence_no_issue PASSED [ 93%]
+tests/unit/test_validation.py::TestOcrQuality::test_low_ocr_confidence_goes_to_review PASSED [ 94%]
+tests/unit/test_validation.py::TestOcrQuality::test_good_missing_or_disabled_ocr_confidence_is_fine PASSED [ 95%]
+tests/unit/test_validation.py::TestOcrQuality::test_pages_ocr_confidence_takes_the_worst_page_of_the_invoice PASSED [ 95%]
+tests/unit/test_validation.py::TestPartyNames::test_address_in_a_name_field_goes_to_review[95607 Sharon Walk Suite 213] PASSED [ 96%]
+tests/unit/test_validation.py::TestPartyNames::test_address_in_a_name_field_goes_to_review[Hall Knolls Apt. 321 New Luisside] PASSED [ 97%]
+tests/unit/test_validation.py::TestPartyNames::test_address_in_a_name_field_goes_to_review[Wustad, NC 65483] PASSED [ 97%]
+tests/unit/test_validation.py::TestPartyNames::test_merged_party_names_are_flagged PASSED [ 98%]
+tests/unit/test_validation.py::TestPartyNames::test_clean_names_and_confirmed_values_are_fine PASSED [ 99%]
+tests/unit/test_validation.py::test_missing_currency_goes_to_review_but_other_warnings_do_not PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.11.13-final-0 _______________
+
+Name                                    Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------
+app/__init__.py                             0      0   100%
+app/api/__init__.py                         0      0   100%
+app/api/deps.py                            11      0   100%
+app/api/routes/__init__.py                  0      0   100%
+app/api/routes/documents.py                83     26    69%   35, 69-78, 134-142, 147-152
+app/api/routes/health.py                   18      0   100%
+app/api/routes/invoices.py                 73      7    90%   38, 40, 42, 50, 86-95, 131
+app/api/routes/jobs.py                     24      0   100%
+app/api/routes/search.py                   28      1    96%   50
+app/api/serializers.py                     14      0   100%
+app/core/__init__.py                        0      0   100%
+app/core/config.py                         64      0   100%
+app/core/errors.py                         23      1    96%   36
+app/core/logging.py                        23      8    65%   9-20, 26
+app/core/security.py                       35      3    91%   37, 39, 53
+app/db/__init__.py                          0      0   100%
+app/db/base.py                             17      0   100%
+app/db/models/__init__.py                   8      0   100%
+app/db/models/document.py                  24      0   100%
+app/db/models/embedding.py                 14      0   100%
+app/db/models/enums.py                     23      0   100%
+app/db/models/invoice.py                   45      0   100%
+app/db/models/job.py                       26      1    96%   40
+app/db/models/page.py                      17      0   100%
+app/db/models/validation.py                27      0   100%
+app/db/session.py                          34      5    85%   16-24, 36
+app/main.py                                20      0   100%
+app/pipeline/__init__.py                    0      0   100%
+app/pipeline/detect.py                     36      0   100%
+app/pipeline/embeddings.py                 49      5    90%   20-23, 26, 72
+app/pipeline/extraction/__init__.py         0      0   100%
+app/pipeline/extraction/extractor.py       79      4    95%   49, 81, 83, 101
+app/pipeline/extraction/heuristic.py       82      9    89%   80-85, 95-97
+app/pipeline/extraction/llm_client.py      47     18    62%   20-24, 31-47, 54-59, 99
+app/pipeline/extraction/prompts.py          6      0   100%
+app/pipeline/extraction/segmenter.py       40      1    98%   67
+app/pipeline/extraction/tabular.py         74      1    99%   120
+app/pipeline/ingest/__init__.py             0      0   100%
+app/pipeline/ingest/image.py               27      1    96%   35
+app/pipeline/ingest/pdf.py                101     14    86%   25-26, 92, 95-96, 116, 118-120, 135-136, 145, 154-155
+app/pipeline/ingest/spreadsheet.py         77      6    92%   24, 34, 60-61, 88-89
+app/pipeline/normalize.py                  83      4    95%   39, 66-67, 75
+app/pipeline/ocr/__init__.py               17      5    71%   15-20
+app/pipeline/ocr/base.py                    9      0   100%
+app/pipeline/ocr/paddle.py                 28     28     0%   1-41
+app/pipeline/ocr/preprocess.py             53      4    92%   16-18, 24
+app/pipeline/ocr/tesseract.py              62      3    95%   63-64, 101
+app/pipeline/orchestrator.py               87      3    97%   77, 90-91
+app/pipeline/types.py                      24      0   100%
+app/pipeline/validation/__init__.py         0      0   100%
+app/pipeline/validation/duplicates.py      32      0   100%
+app/pipeline/validation/reconcile.py       84      0   100%
+app/pipeline/validation/rules.py          117      2    98%   109, 161
+app/schemas/__init__.py                     0      0   100%
+app/schemas/document.py                    71      1    99%   28
+app/schemas/extraction.py                  51      0   100%
+app/schemas/invoice.py                     80      2    98%   97, 101
+app/schemas/search.py                      51      0   100%
+app/services/__init__.py                    0      0   100%
+app/services/documents.py                 134      6    96%   57, 95, 103, 124, 288, 299
+app/services/search.py                     91     10    89%   42, 55, 61, 65, 67, 69, 73, 75, 100, 141
+app/services/storage.py                    44     12    73%   22, 36, 43-54, 57, 60, 63, 70
+app/tasks/__init__.py                       0      0   100%
+app/tasks/process_document.py             155     10    94%   70-71, 109, 128, 137, 156-157, 174, 184-186
+app/worker.py                              10      1    90%   32
+---------------------------------------------------------------------
+TOTAL                                    2552    202    92%
+============================= 146 passed in 6.93s ==============================

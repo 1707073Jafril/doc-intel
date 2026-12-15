@@ -1,0 +1,497 @@
+{
+ "summary": {
+  "extractor": "llm:gpt-5.6-luna",
+  "ocr_engine": "tesseract",
+  "documents": 40,
+  "failed": 0,
+  "field_accuracy_pct": {
+   "invoice_number": 100.0,
+   "invoice_date": 97.5,
+   "supplier_name": 92.1,
+   "customer_name": 100.0,
+   "subtotal": 97.5,
+   "tax": 100.0,
+   "total": 100.0,
+   "currency": 55.0
+  },
+  "overall_pct": 92.7,
+  "invoices_with_error": 21,
+  "wrong_and_flagged": 21,
+  "correct_but_flagged": 19,
+  "mean_ms": 4765
+ },
+ "rows": [
+  {
+   "file": "real_0007",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0019",
+   "wrong": {
+    "subtotal": [
+     "2826.88",
+     "2816.88"
+    ],
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "line_items_sum_mismatch",
+    "total_mismatch",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0022",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0031",
+   "wrong": {
+    "supplier_name": [
+     "Charies-Parsons",
+     "Charles-Parsons 52021 Austin Pike Chrisf"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0033",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0047",
+   "wrong": {
+    "invoice_date": [
+     "2021-03-04",
+     "2021-04-03"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0049",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0073",
+   "wrong": {
+    "supplier_name": [
+     "Carter, Soyer and Ware",
+     "Carter, Boyer and Ware 753 Brown Drive S"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0081",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0095",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "ambiguous_date",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0096",
+   "wrong": {
+    "supplier_name": [
+     "Lopez-Fitzgeraid",
+     "Lopez-Fitzgerald USS Martin FPO AP 11392"
+    ],
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0098",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0124",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0156",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "line_item_math",
+    "line_items_sum_mismatch",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0203",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "ambiguous_date",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0229",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0232",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0240",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0245",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0262",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "ambiguous_date",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0264",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0272",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "line_item_math",
+    "line_items_sum_mismatch",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0278",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0290",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0304",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0308",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0311",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "ambiguous_date",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0318",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0319",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0323",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "ambiguous_date",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0326",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0328",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0337",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0339",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "line_item_math",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0360",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "line_item_math",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0384",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "ambiguous_date",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0405",
+   "wrong": {
+    "currency": [
+     "None",
+     "USD"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "missing_field",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0413",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0419",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0422",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_ocr_confidence"
+   ]
+  }
+ ]
+}

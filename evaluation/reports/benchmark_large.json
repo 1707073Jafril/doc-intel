@@ -1,0 +1,32 @@
+[
+  {
+    "name": "digital",
+    "pages": 1000,
+    "size_mb": 0.7,
+    "seconds": 1.77,
+    "pages_per_second": 564.9,
+    "invoices_expected": 1000,
+    "invoices_found": 1000,
+    "stage_ms": {
+      "ingest": 1577,
+      "extract": 184,
+      "validate": 8,
+      "total": 1770
+    }
+  },
+  {
+    "name": "scanned",
+    "pages": 40,
+    "size_mb": 87.07,
+    "seconds": 40.93,
+    "pages_per_second": 1.0,
+    "invoices_expected": 40,
+    "invoices_found": 40,
+    "stage_ms": {
+      "ingest": 40924,
+      "extract": 9,
+      "validate": 0,
+      "total": 40933
+    }
+  }
+]

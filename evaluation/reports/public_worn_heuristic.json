@@ -1,0 +1,488 @@
+{
+ "summary": {
+  "extractor": "heuristic",
+  "ocr_engine": "tesseract",
+  "documents": 40,
+  "failed": 0,
+  "field_accuracy_pct": {
+   "invoice_number": 100.0,
+   "invoice_date": 67.5,
+   "supplier_name": 89.5,
+   "customer_name": 100.0,
+   "subtotal": 100.0,
+   "tax": 100.0,
+   "total": 97.4,
+   "currency": 100.0
+  },
+  "overall_pct": 94.3,
+  "invoices_with_error": 16,
+  "wrong_and_flagged": 16,
+  "correct_but_flagged": 24,
+  "mean_ms": 860
+ },
+ "rows": [
+  {
+   "file": "real_0007",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0019",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0022",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0031",
+   "wrong": {
+    "supplier_name": [
+     "Charies-Parsons",
+     "Charles-Parsons 52021 Austin Pike Chrisf"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0033",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0047",
+   "wrong": {
+    "invoice_date": [
+     "2021-03-04",
+     "2021-04-03"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0049",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0073",
+   "wrong": {
+    "supplier_name": [
+     "Carter, Soyer and Ware",
+     "Carter, Boyer and Ware 753 Brown Drive S"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0081",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0095",
+   "wrong": {
+    "invoice_date": [
+     "2013-10-06",
+     "2013-06-10"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0096",
+   "wrong": {
+    "supplier_name": [
+     "Lopez-Fitzgeraid",
+     "Lopez-Fitzgerald USS Martin FPO AP 11392"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0098",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0124",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0156",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0203",
+   "wrong": {
+    "invoice_date": [
+     "2021-11-03",
+     "2021-03-11"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0229",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0232",
+   "wrong": {
+    "invoice_date": [
+     "2012-06-02",
+     "2012-02-06"
+    ],
+    "supplier_name": [
+     ": Seller:",
+     "Mcdowell PLC 97699 Debbie Track Ericfort"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_confidence",
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0240",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0245",
+   "wrong": {
+    "invoice_date": [
+     "2012-11-12",
+     "2012-12-11"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0262",
+   "wrong": {
+    "invoice_date": [
+     "2017-01-04",
+     "2017-04-01"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0264",
+   "wrong": {
+    "invoice_date": [
+     "2013-08-12",
+     "2013-12-08"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0272",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0278",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0290",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0304",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0308",
+   "wrong": {
+    "invoice_date": [
+     "2018-02-07",
+     "2018-07-02"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0311",
+   "wrong": {
+    "invoice_date": [
+     "2018-04-12",
+     "2018-12-04"
+    ],
+    "total": [
+     "664.90",
+     "5664.90"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "total_mismatch",
+    "ambiguous_date",
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0318",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0319",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0323",
+   "wrong": {
+    "invoice_date": [
+     "2019-08-12",
+     "2019-12-08"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0326",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0328",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0337",
+   "wrong": {
+    "invoice_date": [
+     "2015-08-11",
+     "2015-11-08"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0339",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0360",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0384",
+   "wrong": {
+    "invoice_date": [
+     "2013-09-11",
+     "2013-11-09"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0405",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0413",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0419",
+   "wrong": {},
+   "flagged": true,
+   "codes": [
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  },
+  {
+   "file": "real_0422",
+   "wrong": {
+    "invoice_date": [
+     "2017-02-09",
+     "2017-09-02"
+    ]
+   },
+   "flagged": true,
+   "codes": [
+    "ambiguous_date",
+    "low_confidence",
+    "low_ocr_confidence"
+   ]
+  }
+ ]
+}
