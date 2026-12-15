@@ -57,6 +57,29 @@ uv run celery -A app.worker worker -Q default,ocr -l info   # in another shell
 cd ../web && cp .env.example .env.local && pnpm dev        # web on :3000
 ```
 
+### Running without Docker or Redis
+
+For a quick local test with only Postgres (with `vector` and `pg_trgm`), Tesseract, Python and Node.
+Celery runs eagerly, so uploads are processed inside the request and no worker is needed.
+
+```bash
+cd apps/api && uv sync --extra dev --extra openai
+export DATABASE_URL=postgresql+psycopg://docintel:docintel@localhost:5432/docintel
+export CELERY_EAGER=true STORAGE_DIR=/tmp/docintel-uploads
+export API_KEYS='["<key>"]'                    # any non-empty key in dev
+export LLM_PROVIDER=openai OPENAI_API_KEY=<key> OPENAI_MODEL=gpt-5.6-luna   # or LLM_PROVIDER=heuristic
+uv run alembic upgrade head
+uv run uvicorn app.main:app --port 8010        # pick any free port
+
+cd ../web && pnpm install && pnpm build
+API_URL=http://127.0.0.1:8010 API_KEY=<the same key> pnpm start -p 3010
+```
+
+Open http://localhost:3010. To test the login, also set `WEB_USERNAME`, `WEB_PASSWORD_HASH`
+(`node scripts/hash-password.mjs '<password>'`) and `SESSION_SECRET` (`openssl rand -hex 32`) for
+the web process. `make samples` creates labelled test documents under `evaluation/dataset/`.
+Without Postgres installed, `uv pip install pgserver` gives a user-space server (no root needed).
+
 Useful settings (env vars, see `apps/api/app/core/config.py`):
 
 | Variable | Default | |
