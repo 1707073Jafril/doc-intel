@@ -53,9 +53,6 @@ def heuristic() -> InvoiceExtractor:
     return InvoiceExtractor(llm=None)
 
 
-# --- database-backed fixtures ------------------------------------------------------------------
-
-
 def _prepare_schema(engine) -> bool:
     """Create the schema. Returns whether pgvector is available.
 

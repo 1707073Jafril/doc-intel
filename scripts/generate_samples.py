@@ -233,7 +233,7 @@ def generate(out: Path, count: int, seed: int) -> None:
         if kind == "corrupt":
             data = text_pdf([render_text(make_invoice(rng), 0, rng)])
             name, label = f"{stem}.pdf", {"expect_failure": True, "invoices": []}
-            data = data[: len(data) // 3]  # truncated mid-stream
+            data = data[: len(data) // 3]
         elif kind in {"xlsx", "csv"}:
             invoices = [make_invoice(rng, broken_total=broken) for _ in range(rng.randint(2, 6))]
             frame = spreadsheet_frame(invoices)

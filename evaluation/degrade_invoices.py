@@ -31,11 +31,11 @@ def degrade(img: np.ndarray, rng: np.random.Generator, p: dict) -> np.ndarray:
     yy, xx = np.mgrid[0:h, 0:w]
     angle = rng.uniform(0, 2 * np.pi)
     ramp = (xx * np.cos(angle) + yy * np.sin(angle)) / max(h, w)
-    out *= 1 - p["shade"] * (ramp - ramp.min()) / (np.ptp(ramp) or 1)  # uneven lighting / shadow
+    out *= 1 - p["shade"] * (ramp - ramp.min()) / (np.ptp(ramp) or 1)
 
     fold = int(h * rng.uniform(0.3, 0.7))
-    out[fold : fold + 2] *= 0.8  # fold line
-    for _ in range(p["stains"]):  # coffee-ish blotches
+    out[fold : fold + 2] *= 0.8
+    for _ in range(p["stains"]):
         cx, cy = int(rng.integers(0, w)), int(rng.integers(0, h))
         mask = np.zeros((h, w), np.float32)
         cv2.circle(mask, (cx, cy), int(rng.integers(w // 40, w // 14)), 1.0, -1)

@@ -116,7 +116,7 @@ def test_skew_estimate_recovers_the_rotation_even_with_speckle(angle):
 
     page = _text_lines(angle)
     rng = np.random.default_rng(0)
-    page[rng.random(page.shape) < 0.02] = 255  # ink-coloured speckle everywhere
+    page[rng.random(page.shape) < 0.02] = 255
     estimate = estimate_skew(page)
     straightened = rotate(page, estimate)
     assert abs(estimate - angle) < 0.7 or abs(estimate + angle) < 0.7
@@ -131,7 +131,7 @@ def test_uneven_paper_is_flattened_but_even_paper_is_untouched():
     even[100:112, 50:550] = 40
     assert np.array_equal(flatten_background(even), even)
 
-    shaded = (even * np.linspace(1.0, 0.45, 600)).astype(np.uint8)  # strong shadow gradient
+    shaded = (even * np.linspace(1.0, 0.45, 600)).astype(np.uint8)
     flat = flatten_background(shaded)
     assert abs(int(flat[10, 20]) - int(flat[10, 580])) < abs(
         int(shaded[10, 20]) - int(shaded[10, 580])
