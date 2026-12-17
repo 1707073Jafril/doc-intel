@@ -10,7 +10,7 @@ apps/web        Next.js: upload, progress, review & correction, search, cross-ch
 packages/       TypeScript API types generated from the OpenAPI schema
 evaluation/     Labelled-dataset evaluation and large-file benchmark (+ reports)
 docs/           Architecture, schema, API, design decisions, AI disclosure
-infra/          Docker Compose (Postgres+pgvector, Redis, MinIO, api, worker, web)
+infra/          Docker Compose (Postgres+pgvector, Redis, api, worker, web)
 scripts/        Sample generator, type generation
 ```
 
@@ -25,7 +25,6 @@ make up                       # or: docker compose -f infra/docker-compose.yml -
 
 - Web UI: http://localhost:3000
 - API docs: http://localhost:8000/docs (header `X-API-Key: <one of API_KEYS>`)
-- MinIO console: http://localhost:9001
 
 **Security.** The stack runs with `ENV=prod`: the API refuses to start with default or short (<24 chars) keys, so
 set `API_KEYS` and `WEB_API_KEY` (`openssl rand -hex 24`). The web UI login is enabled by setting
@@ -38,6 +37,10 @@ Without an LLM key the system still runs end to end, using the rule-based extrac
 With a key (OpenAI by default, or Anthropic via `LLM_PROVIDER=anthropic`), extraction uses the LLM, and grounding checks run on every value.
 
 To scale OCR: `WORKER_REPLICAS=4 make up`.
+
+Uploaded files are kept on the `uploads` Docker volume, shared by the API and the workers. To run them on
+several hosts, use S3 or a compatible store instead: set `STORAGE_BACKEND=s3` and the `S3_*` values in `.env`
+(see `.env.example`).
 
 ## Local development
 
@@ -95,6 +98,9 @@ Useful settings (env vars, see `apps/api/app/core/config.py`):
 | `EMBEDDINGS_ENABLED` | `true` | local bge-small embeddings for semantic search |
 | `REVIEW_CONFIDENCE_THRESHOLD` | `0.6` | below this, a field is flagged |
 | `MAX_UPLOAD_MB` | `200` | |
+| `STORAGE_BACKEND` | `local` | `local` (files under `STORAGE_DIR`) or `s3` |
+| `STORAGE_DIR` | `./data/uploads` | Used by `local`; Docker Compose sets `/data` (the `uploads` volume) |
+| `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` | bucket `documents` | Used by `s3`; leave the endpoint unset for AWS |
 
 ## Tests
 

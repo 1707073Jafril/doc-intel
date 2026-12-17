@@ -7,7 +7,7 @@ flowchart LR
     U[Browser] -->|HTTPS| W[Next.js web<br/>/api/backend proxy<br/>holds API key]
     W -->|REST + X-API-Key| A[FastAPI]
     A -->|metadata, results| P[(PostgreSQL 16<br/>+ pgvector<br/>+ tsvector)]
-    A -->|original files| S[(MinIO / S3)]
+    A -->|original files| S[(Disk / S3)]
     A -->|enqueue job| R[(Redis<br/>broker + results)]
     R --> C1[Celery worker<br/>queue: default]
     R --> C2[Celery worker<br/>queue: ocr]
@@ -20,8 +20,8 @@ flowchart LR
 ## Request flow
 
 1. **Upload** — `POST /api/v1/documents` streams each file through a SHA-256 hasher and size check,
-   sniffs the type from magic bytes (extensions are ignored), stores the original in object
-   storage and creates a `documents` row plus a `processing_jobs` row. The job is enqueued only
+   sniffs the type from magic bytes (extensions are ignored), stores the original (on a
+   shared volume, or in S3) and creates a `documents` row plus a `processing_jobs` row. The job is enqueued only
    after the transaction commits, so a worker never picks up a job it can't see. One bad file in
    a batch is rejected individually; the rest go through.
 
@@ -92,5 +92,5 @@ flowchart LR
   local paths are checked against traversal. Decompression-bomb limit on images.
 - Upload size limit enforced while streaming (no full read into memory).
 - Downloads are served with `X-Content-Type-Options: nosniff`.
-- Postgres, Redis and MinIO are only bound to localhost / the compose network.
+- Postgres and Redis are only bound to localhost / the compose network.
 - Every manual correction is written to `corrections` with old value, new value and author.
