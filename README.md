@@ -97,7 +97,7 @@ Useful settings (env vars, see `apps/api/app/core/config.py`):
 | `PAGE_BATCH_SIZE` | `25` | pages per OCR task |
 | `EMBEDDINGS_ENABLED` | `true` | local bge-small embeddings for semantic search |
 | `REVIEW_CONFIDENCE_THRESHOLD` | `0.6` | below this, a field is flagged |
-| `MAX_UPLOAD_MB` | `200` | |
+| `MAX_UPLOAD_MB` | `200` | Per file. The web UI also caps one upload (all files together) at 1 GB, `middlewareClientMaxBodySize` in `apps/web/next.config.ts` |
 | `STORAGE_BACKEND` | `local` | `local` (files under `STORAGE_DIR`) or `s3` |
 | `STORAGE_DIR` | `./data/uploads` | Used by `local`; Docker Compose sets `/data` (the `uploads` volume) |
 | `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` | bucket `documents` | Used by `s3`; leave the endpoint unset for AWS |

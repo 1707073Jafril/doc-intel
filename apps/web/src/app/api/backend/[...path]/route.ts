@@ -2,7 +2,6 @@ import type { NextRequest } from "next/server";
 
 /**
  * Same-origin proxy to the FastAPI backend. Keeps the API key on the server and avoids CORS.
- * Request and response bodies are streamed, so large uploads never sit in memory here.
  */
 const API_URL = process.env.API_URL ?? "http://localhost:8000";
 const API_KEY = process.env.API_KEY ?? "";
